@@ -8,5 +8,15 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+translation = [
+    "torch==2.16.0+cpu",
+    "transformers==5.27.1",
+    "sentencepiece==0.2.3",
+    "safetensors",
+    "huggingface-hub",
+    "psutil",
+]
+
 [tool.setuptools]
-packages = ["news"]
+packages = ["news", "news.providers"]

@@ -1,0 +1,18 @@
+{
+  "version": "swh-dev-1",
+  "model": "facebook/nllb-200-distilled-600M",
+  "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "definitions": "decoding_experiments.json",
+  "default": "greedy_baseline",
+  "evidence": "reports/milestone_01_04c3_baseline_selection.md",
+  "status": "provisional research only",
+  "common": {"max_new_tokens": 256, "do_sample": false},
+  "roles": {
+    "greedy_baseline": "historical control and constrained CPU",
+    "beam_3": "fluency comparison",
+    "beam_5": "provisional quality candidate",
+    "repetition_penalty_1_1": "resource investigation",
+    "no_repeat_ngram_3": "reproduction only",
+    "beam_3_repetition_1_1": "reproduction only"
+  }
+}
