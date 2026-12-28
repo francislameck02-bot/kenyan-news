@@ -6,7 +6,7 @@ from time import perf_counter
 from .translate import InitializationError, translate_document
 
 
-def measure(text, provider, progress):
+def measure(text, provider, progress, *, languages=("eng", "swh")):
     import psutil
     start = perf_counter()
     process = psutil.Process()
@@ -24,12 +24,13 @@ def measure(text, provider, progress):
     try:
         try:
             import torch
-            torch.set_num_interop_threads(1)
+            if torch.get_num_interop_threads() != 1:
+                torch.set_num_interop_threads(1)
         except (ImportError, RuntimeError, OSError) as exc:
             raise InitializationError("CPU runtime unavailable") from exc
-        if psutil.virtual_memory().available < 3 * 2**30:
+        if getattr(provider, "model", None) is None and psutil.virtual_memory().available < 3 * 2**30:
             raise InitializationError("Low memory")
-        result = translate_document(text, provider, progress=progress)
+        result = translate_document(text, provider, progress=progress, languages=languages)
     finally:
         stop.set()
         monitor.join()

@@ -132,7 +132,6 @@ class Command(unittest.TestCase):
 
     def test_codes(self):
         self.path.write_text("Hello")
-        self.assertEqual(main(self.args[:-1] + ["som"]), 3)
         with patch("news.document_run.measure", side_effect=InitializationError()):
             self.assertEqual(main(self.args), 5)
         self.assertFalse(self.output.exists())

@@ -1,6 +1,6 @@
 # Kenyan News Translation
 
-Start from the folder containing this README. The CLI plans routes offline using the standard library. The optional NLLB provider translates English documents into Swahili one segment at a time.
+Start from the folder containing this README. The CLI plans routes offline using the standard library. The optional NLLB provider generates document drafts for Swahili, Somali, Dholuo and Kamba one segment at a time.
 
 ## Windows quick start with Git Bash
 
@@ -82,6 +82,19 @@ Omit --output for a unique folder under runs/. Use --offline to require cached f
 For Python callers, pass decoded text and an NllbProvider instance to news.translate.translate_document. It returns rows, reconstructed text, metrics and a review summary. Reuse the provider sequentially. Pass a news.checks.Thresholds instance to change the default character ratio range (0.4–2.5), exact word-copy minimum (4 words), or repeated n-gram threshold (3 occurrences of a bigram). Adjacent repeated phrases of 2–5 words also trigger review.
 
 Review number_missing, number_added and percentage_changed against the source. Checks compare digit counts by value, allowing common grouping, decimal, clock and percentage formats. They cannot verify units, number words, currency scale, names or meaning. Subdivision and repetition signals are advisory. Missing, empty or duplicate results and incomplete generation require investigation. A complete draft still needs bilingual review.
+
+## Multilingual drafts · M2
+
+~~~bash
+HF_HUB_OFFLINE=1 python -m news.cli translate --input examples/story.txt \
+  --targets swh som luo kam dug --kamba-route both --offline --output runs/m2/example.jsonl
+~~~
+
+Use `--kamba-route direct` for English-to-Kamba and `--kamba-route pivot` for Kamba through a draft Swahili intermediate. Without an override, the configured route applies. `both` writes a distinct result for each Kamba route. A Kamba-only request can generate its own Swahili intermediate.
+
+Multilingual output is JSONL. Find each route's status in its `target` record and follow `run_id` to its `leg` record for draft text, timings and review flags. The `segment` records contain the individual translations and failure details. Pivot-based Kamba also records the upstream run and draft revision. Exit code 4 means at least one model route failed, was incomplete or was blocked. Other completed drafts remain in the JSONL.
+
+Duruma returns `needs_human_translation`. A Duruma-only request requires no model. When the batch also generates Swahili successfully, the Duruma record links that draft for editorial review before human translation. See the [M2 report](reports/milestone_02_multilingual_drafts.md) for verification and pending real inference.
 
 ## Offline English to Swahili risk checks · M1.4B
 

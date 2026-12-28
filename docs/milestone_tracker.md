@@ -14,7 +14,8 @@
 | M1.4C.2 | Development evaluation complete with limitations. AI-assisted, developer-verified ratings on 30 pairs, 28 resolved, two uncertain. Document reviews 0/4. Independent evaluation pending |
 | M1.4C.3 | Provisional Beam 5 research option. Greedy remains control and default. Document assessment 0/4 at audit |
 | M1.4C.3A | Development assessment complete for 4/4 drafts of one story. All require rewriting. Two correction versions remain unresolved. Independent validation, production acceptance and publication clearance pending |
-| M2 | Multilingual drafts pending |
+| M1.5G | Multilingual readiness audit complete with limitations. See the [audit report](../reports/milestone_01_05g_multilingual_readiness.md) |
+| M2 | Multilingual draft routes implemented and 147 offline tests passed. Real model runs and bilingual review pending. See the [M2 report](../reports/milestone_02_multilingual_drafts.md) |
 | M3 | Pilot references pending |
 | M4 | Baseline evaluation pending |
 | M5 | Frozen benchmark pending |

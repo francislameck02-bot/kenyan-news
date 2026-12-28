@@ -1,4 +1,4 @@
-"""Sequential English-to-Swahili translation, independent of file formats."""
+"""Sequential document translation, independent of file formats."""
 from dataclasses import asdict
 from hashlib import sha256
 from statistics import mean, median
@@ -6,6 +6,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from .checks import Thresholds, audit, review
+from .providers.nllb import LANGUAGES
 from .segment import fit, sentences
 
 
@@ -13,16 +14,19 @@ class InitializationError(RuntimeError):
     pass
 
 
-def translate_document(text, provider, document_id=None, thresholds=Thresholds(), progress=None):
+def translate_document(text, provider, document_id=None, thresholds=Thresholds(), progress=None,
+                       *, languages=("eng", "swh")):
     start = perf_counter()
     spans = list(sentences(text))
     segmentation = perf_counter() - start
-    if (provider.source, provider.target) != ("eng_Latn", "swh_Latn"):
-        raise ValueError("Only eng to swh is implemented")
+    source_language, target_language = languages
+    if (any(language not in LANGUAGES for language in languages)
+            or (provider.source, provider.target) != tuple(LANGUAGES[language] for language in languages)):
+        raise ValueError("Provider language direction does not match requested direction")
     revision = sha256(text.encode("utf-8")).hexdigest()
     common = dict(run_id=uuid4().hex, document_id=document_id or revision,
-                  source_revision=revision, source_language="eng", target_language="swh",
-                  translation_route=["eng", "swh"], model_id=provider.model_id,
+                  source_revision=revision, source_language=source_language, target_language=target_language,
+                  translation_route=list(languages), model_id=provider.model_id,
                   model_revision=provider.revision)
     if getattr(provider, "decoding_profile", None):
         common.update(decoding_profile=provider.decoding_profile, tokenizer_revision=provider.revision)
@@ -68,7 +72,8 @@ def translate_document(text, provider, document_id=None, thresholds=Thresholds()
             else:
                 row.update(translated_text=draft.text, generated_token_count=draft.generated_tokens,
                            inference_latency_seconds=draft.latency_s)
-                flags.extend(review(source, draft.text, thresholds))
+                flags.extend(review(source, draft.text, thresholds,
+                                    check_percentages=languages == ("eng", "swh")))
                 if draft.truncated:
                     flags.append("generation_limit_or_missing_eos")
                     row["error_information"] = "Incomplete generation"

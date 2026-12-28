@@ -29,7 +29,7 @@ def numbers(text):
     return values, percentages
 
 
-def review(source, target, thresholds=Thresholds()):
+def review(source, target, thresholds=Thresholds(), *, check_percentages=True):
     if not target or not target.strip():
         return ["empty_output"]
     flags = []
@@ -49,7 +49,7 @@ def review(source, target, thresholds=Thresholds()):
         flags.append("number_missing")
     if after - before:
         flags.append("number_added")
-    if percent != translated_percent:
+    if check_percentages and percent != translated_percent:
         flags.append("percentage_changed")
     if not thresholds.min_ratio <= len(target) / max(1, len(source)) <= thresholds.max_ratio:
         flags.append("length_ratio")
