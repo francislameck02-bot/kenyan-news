@@ -1,0 +1,238 @@
+{
+  "version": "swh_dev_v1",
+  "status": "provisional",
+  "provenance": "Developer hypotheses from M1.4A and authored development contrasts. All patterns and aliases pending bilingual review.",
+  "acronyms": ["WRA", "KRA", "CBK", "KNBS", "KEMSA", "IEBC", "NEMA", "KPLC"],
+  "places": [
+    "Kwale",
+    "Kilifi",
+    "Mombasa",
+    "Nairobi",
+    "Kinango",
+    "Kisumu",
+    "Nakuru",
+    "Turkana",
+    "Garissa",
+    "Machakos",
+    "Kajiado",
+    "Lamu",
+    "Nyeri",
+    "Bungoma",
+    "Meru",
+    "Siaya",
+    "Kitui",
+    "Makueni"
+  ],
+  "rules": [
+    {
+      "id": "government",
+      "category": "terminology",
+      "source": "government",
+      "target": "serikali",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "county",
+      "category": "administration",
+      "source": "county|counties",
+      "target": "kaunti",
+      "suspicious": "shirikisho|wilaya|mikoa|mkoa",
+      "exclude": "districts?|regions?|federation",
+      "severity": "HIGH"
+    },
+    {
+      "id": "district",
+      "category": "administration",
+      "source": "districts?",
+      "target": "wilaya",
+      "suspicious": "kaunti",
+      "exclude": "counties|county",
+      "severity": "HIGH"
+    },
+    {
+      "id": "ministry",
+      "category": "institution",
+      "source": "ministr(?:y|ies)",
+      "target": "wizara",
+      "severity": "HIGH"
+    },
+    {
+      "id": "cabinet",
+      "category": "institution",
+      "source": "cabinet secretary",
+      "target": "waziri",
+      "suspicious": "katibu wa baraza la mawaziri|katibu wa baraza la waziri",
+      "severity": "HIGH"
+    },
+    {
+      "id": "wra",
+      "category": "institution",
+      "source": "water resources authority",
+      "target": "mamlaka ya rasilimali za maji",
+      "suspicious": "mamlaka ya mali (?:ya|za) maji",
+      "severity": "HIGH"
+    },
+    {
+      "id": "allocation",
+      "category": "action",
+      "source": "allocat(?:ed|es?|ion)|set aside",
+      "target": "[a-z]*tenga|[a-z]*weka kando|imetenga|ilitenga",
+      "suspicious": "[a-z]*litoa|[a-z]*metoa",
+      "ambiguous": "[a-z]*weka",
+      "exclude": "disburs[a-z]*",
+      "severity": "HIGH"
+    },
+    {
+      "id": "disbursement",
+      "category": "action",
+      "source": "disburs(?:ed|es?|ement)",
+      "target": "[a-z]*toa|[a-z]*lipa",
+      "suspicious": "[a-z]*tenga",
+      "exclude": "allocat[a-z]*",
+      "severity": "HIGH"
+    },
+    {
+      "id": "inflation",
+      "category": "terminology",
+      "source": "inflation",
+      "target": "mfumuko wa bei",
+      "suspicious": "uvuvi|samaki|wavuvi",
+      "exclude": "fish(?:ing)?|fisheries",
+      "severity": "HIGH"
+    },
+    {
+      "id": "procurement",
+      "category": "terminology",
+      "source": "procurement",
+      "target": "ununuzi",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "supplier",
+      "category": "terminology",
+      "source": "suppliers?",
+      "target": "muuzaji|wauzaji|msambazaji|wasambazaji|mzabuni|wazabuni",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "tanks",
+      "category": "infrastructure",
+      "source": "(?:water )?tanks?",
+      "target": "matangi ya maji|matangi|tangi|tenki|matenki",
+      "suspicious": "masanduku|sanduku",
+      "ambiguous": "mizinga|mzinga",
+      "context": "water|rainwater|schools?|reservoirs?",
+      "exclude": "army|military|armoured",
+      "severity": "HIGH"
+    },
+    {
+      "id": "cancel",
+      "category": "action",
+      "source": "cancel(?:l?ed|lation|s)?",
+      "target": "ulifutwa|[a-z]*futwa|[a-z]*futa|[a-z]*ghairi[a-z]*",
+      "suspicious": "[a-z]*kataliwa",
+      "severity": "HIGH"
+    },
+    {
+      "id": "reject",
+      "category": "action",
+      "source": "reject(?:ed|ion|s)?",
+      "target": "[a-z]*kataa|[a-z]*kataliwa",
+      "suspicious": "[a-z]*futwa",
+      "severity": "HIGH"
+    },
+    {
+      "id": "deny",
+      "category": "action",
+      "source": "denied|denies|deny",
+      "target": "[a-z]*kanusha|[a-z]*kataa",
+      "severity": "HIGH"
+    },
+    {
+      "id": "allegation",
+      "category": "attribution",
+      "source": "allegations?|allegedly",
+      "target": "madai|[a-z]*daiwa",
+      "severity": "HIGH"
+    },
+    {
+      "id": "approval",
+      "category": "action",
+      "source": "approv(?:ed|es?|al)",
+      "target": "[a-z]*idhinisha[a-z]*|[a-z]*kubali[a-z]*",
+      "severity": "HIGH"
+    },
+    {
+      "id": "forecast",
+      "category": "modality",
+      "source": "expected|forecast(?:s|ed)?",
+      "target": "[a-z]*tarajiwa|utabiri|huenda|[a-z]*weza",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "possible",
+      "category": "modality",
+      "source": "may|might|could|possibly|possible",
+      "target": "huenda|labda|[a-z]*weza|inawezekana|pengine",
+      "exclude": "in may|of may",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "probable",
+      "category": "modality",
+      "source": "likely|probably",
+      "target": "uwezekano|huenda|yamkini|pengine",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "fall",
+      "category": "direction",
+      "source": "decreased|fell|fall|declined|dropped",
+      "target": "[a-z]*pungua|[a-z]*shuka",
+      "suspicious": "[a-z]*ongezeka|[a-z]*panda",
+      "context": "percent|rate|prices?|million|\\d",
+      "severity": "HIGH"
+    },
+    {
+      "id": "rise",
+      "category": "direction",
+      "source": "increased|rose|grew",
+      "target": "[a-z]*ongezeka|[a-z]*panda",
+      "suspicious": "[a-z]*pungua|[a-z]*shuka",
+      "context": "percent|rate|prices?|million|\\d",
+      "severity": "HIGH"
+    },
+    {
+      "id": "selection",
+      "category": "aspect",
+      "source": "(?:have|has) not (?:yet )?selected",
+      "target": "[a-z]*jachagua|[a-z]*jateua",
+      "suspicious": "[a-z]*kuchagua|[a-z]*kuteua",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "delivery",
+      "category": "action",
+      "source": "deliveries|delivery",
+      "target": "utoaji|usambazaji|uwasilishaji|upelekaji",
+      "context": "delay|shipment|supplies",
+      "exclude": "birth|hospital",
+      "severity": "HIGH"
+    },
+    {
+      "id": "children",
+      "category": "addition",
+      "source": "children|child|kids?|pupils?|minors?|boys?|girls?",
+      "target": "watoto|mtoto",
+      "ambiguous": "schools?|students?",
+      "severity": "HIGH"
+    },
+    {
+      "id": "deaths",
+      "category": "addition",
+      "source": "deaths?|killed|died|fatalities",
+      "target": "vifo|[a-z]*fariki|[a-z]*kufa",
+      "severity": "CRITICAL"
+    }
+  ]
+}

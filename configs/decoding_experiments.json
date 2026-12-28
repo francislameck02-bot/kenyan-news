@@ -1,0 +1,32 @@
+{
+  "greedy_baseline": {
+    "num_beams": 1,
+    "repetition_penalty": 1,
+    "no_repeat_ngram_size": 0
+  },
+  "beam_3": {
+    "num_beams": 3,
+    "repetition_penalty": 1,
+    "no_repeat_ngram_size": 0
+  },
+  "beam_5": {
+    "num_beams": 5,
+    "repetition_penalty": 1,
+    "no_repeat_ngram_size": 0
+  },
+  "repetition_penalty_1_1": {
+    "num_beams": 1,
+    "repetition_penalty": 1.1,
+    "no_repeat_ngram_size": 0
+  },
+  "no_repeat_ngram_3": {
+    "num_beams": 1,
+    "repetition_penalty": 1,
+    "no_repeat_ngram_size": 3
+  },
+  "beam_3_repetition_1_1": {
+    "num_beams": 3,
+    "repetition_penalty": 1.1,
+    "no_repeat_ngram_size": 0
+  }
+}

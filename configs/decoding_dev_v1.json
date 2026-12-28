@@ -1,0 +1,205 @@
+[
+    {
+        "example_id":  "D01",
+        "milestone":  "M1.2",
+        "story_id":  "smoke-1",
+        "segment_id":  "s1",
+        "paragraph_id":  null,
+        "source":  "The government has announced new measures to support small businesses.",
+        "challenges":  [
+                           "government",
+                           "business"
+                       ],
+        "sha256":  "218e3ab14305418ca608ecf18910d42ea6e6f497b6678cf6cedcda6536f026a2"
+    },
+    {
+        "example_id":  "D02",
+        "milestone":  "M1.2",
+        "story_id":  "smoke-2",
+        "segment_id":  "s2",
+        "paragraph_id":  null,
+        "source":  "The Kwale County Government allocated KSh 250 million to improve healthcare services in Kinango.",
+        "challenges":  [
+                           "allocation",
+                           "currency",
+                           "county",
+                           "place"
+                       ],
+        "sha256":  "3aef3330b41a9adbf770f171f5e6df07f70b451e47ad922aa9896c390ff3f350"
+    },
+    {
+        "example_id":  "D03",
+        "milestone":  "M1.2",
+        "story_id":  "smoke-3",
+        "segment_id":  "s3",
+        "paragraph_id":  null,
+        "source":  "The inflation rate decreased from 5.2 percent to 4.8 percent in June.",
+        "challenges":  [
+                           "inflation",
+                           "percent",
+                           "repetition"
+                       ],
+        "sha256":  "a940c1c435e657e4ec0bf540954fff669c839b00a3ddb1c8a312ff1e441d3560"
+    },
+    {
+        "example_id":  "D04",
+        "milestone":  "M1.2",
+        "story_id":  "smoke-4",
+        "segment_id":  "s4",
+        "paragraph_id":  null,
+        "source":  "The Cabinet Secretary denied allegations that the project had been cancelled.",
+        "challenges":  [
+                           "denial",
+                           "title",
+                           "cancellation"
+                       ],
+        "sha256":  "22007bdd56cc5297e3d512373962cd3a3f266018967766dd760ddc3314ac3a52"
+    },
+    {
+        "example_id":  "D05",
+        "milestone":  "M1.2",
+        "story_id":  "smoke-5",
+        "segment_id":  "s5",
+        "paragraph_id":  null,
+        "source":  "Heavy rainfall is expected in Mombasa, Kilifi and Kwale counties over the next three days.",
+        "challenges":  [
+                           "forecast",
+                           "county"
+                       ],
+        "sha256":  "2eaa920e75c7d769d138cd3e7041b0ba3890da68013f858a6fc3a53d6c23094d"
+    },
+    {
+        "example_id":  "D06",
+        "milestone":  "M1.3",
+        "story_id":  "news_story",
+        "segment_id":  "p0001.s0001",
+        "paragraph_id":  "p0001",
+        "source":  "Kwale schools prepare for a rainwater trial",
+        "challenges":  [
+                           "headline",
+                           "rainwater"
+                       ],
+        "sha256":  "1e849fe8166b37d58088912287bd54d10442eacbf97eea04e3d2df8e09d2226a"
+    },
+    {
+        "example_id":  "D07",
+        "milestone":  "M1.3",
+        "story_id":  "news_story",
+        "segment_id":  "p0002.s0001",
+        "paragraph_id":  "p0002",
+        "source":  "The Kwale County Government announced a rainwater trial on Jan. 15, 2026.",
+        "challenges":  [
+                           "date",
+                           "county"
+                       ],
+        "sha256":  "74499df6e65c8358d3f95d18c2c1e414d9936651a132b22202fb808e95466f7d"
+    },
+    {
+        "example_id":  "D08",
+        "milestone":  "M1.3",
+        "story_id":  "news_story",
+        "segment_id":  "p0002.s0002",
+        "paragraph_id":  "p0002",
+        "source":  "The county set aside KSh 2.5 million for tanks at six schools.",
+        "challenges":  [
+                           "county",
+                           "currency",
+                           "tanks"
+                       ],
+        "sha256":  "4cb4dc515e22c5943783cc5489913692a7d9a56f23d7626d497f2756c79855a7"
+    },
+    {
+        "example_id":  "D09",
+        "milestone":  "M1.3",
+        "story_id":  "news_story",
+        "segment_id":  "p0002.s0003",
+        "paragraph_id":  "p0002",
+        "source":  "Officials said water use could fall by 4.8 percent.",
+        "challenges":  [
+                           "percent",
+                           "uncertainty"
+                       ],
+        "sha256":  "f306b05a1a6b0a50784f5ba1572126a2e937c7172d35cc1a164e1cb767043ef1"
+    },
+    {
+        "example_id":  "D10",
+        "milestone":  "M1.3",
+        "story_id":  "news_story",
+        "segment_id":  "p0003.s0001",
+        "paragraph_id":  "p0003",
+        "source":  "Dr. Amina Hassan briefed teachers in Kinango at 10.30 a.m. on Friday.",
+        "challenges":  [
+                           "title",
+                           "time"
+                       ],
+        "sha256":  "6fae5ecdfcb7b518ea3ed2d1f67fa7cfe9aaf0f362f352509cd98581922c57a0"
+    },
+    {
+        "example_id":  "D11",
+        "milestone":  "M1.3",
+        "story_id":  "news_story",
+        "segment_id":  "p0003.s0002",
+        "paragraph_id":  "p0003",
+        "source":  "“We have not selected a supplier,” she said.",
+        "challenges":  [
+                           "negation",
+                           "supplier",
+                           "quotation"
+                       ],
+        "sha256":  "8ade8db25a451eb1cf3f4884685f67b72fae2458fb147a7f46cbe6d9de43ccc0"
+    },
+    {
+        "example_id":  "D12",
+        "milestone":  "M1.3",
+        "story_id":  "news_story",
+        "segment_id":  "p0003.s0003",
+        "paragraph_id":  "p0003",
+        "source":  "The Water Resources Authority (WRA) will inspect the tanks.",
+        "challenges":  [
+                           "institution",
+                           "acronym",
+                           "tanks"
+                       ],
+        "sha256":  "01209a4bf3611e2083ad0645571ae4a777eb57a0514191ea7bbf0b28109dd52f"
+    },
+    {
+        "example_id":  "D13",
+        "milestone":  "M1.3",
+        "story_id":  "news_story",
+        "segment_id":  "p0004.s0001",
+        "paragraph_id":  "p0004",
+        "source":  "Teachers from Kilifi County will visit the schools in March.",
+        "challenges":  [
+                           "county",
+                           "date"
+                       ],
+        "sha256":  "66cd737d6a4b8cbe78cb06fcb235f0bf530cea59ced2032cbfc25c3e6e74c67d"
+    },
+    {
+        "example_id":  "D14",
+        "milestone":  "M1.3",
+        "story_id":  "news_story",
+        "segment_id":  "p0004.s0002",
+        "paragraph_id":  "p0004",
+        "source":  "Heavy rain may delay the first deliveries.",
+        "challenges":  [
+                           "forecast",
+                           "deliveries",
+                           "unsupported addition"
+                       ],
+        "sha256":  "f4b33de69fb7de4b63611ba5e4be56ad817828e635365bac329be7ec1c77bc49"
+    },
+    {
+        "example_id":  "D15",
+        "milestone":  "M1.3",
+        "story_id":  "news_story",
+        "segment_id":  "p0004.s0003",
+        "paragraph_id":  "p0004",
+        "source":  "The county will publish a progress report in June.",
+        "challenges":  [
+                           "county",
+                           "date"
+                       ],
+        "sha256":  "1696aaffa63a5fe9c2b8ae78c08ed583a502c581fc995cf3c886a72fc42ac43c"
+    }
+]

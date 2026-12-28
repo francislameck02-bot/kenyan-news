@@ -1,0 +1,34 @@
+requirement,status,evidence_or_limit
+UTF-8 ingestion,PASS,news/cli.py reads UTF-8 with BOM support
+Headline,PASS WITH LIMITATIONS,news/segment.py and verified M1.3 story rely on blank boundaries
+Paragraph and sentence order,PASS,separator reconstruction and document tests
+Token-aware subdivision,PASS WITH LIMITATIONS,fit counts tokens and fails unsafe splits explicitly
+Stable identifiers,PASS,paragraph and sentence indices within revision
+Source offsets,PASS,Unicode exclusive ends in document rows
+Revision tracking,PASS,document SHA-256 and model revision
+Planner,PASS,five routes and shared pivot plan
+Real provider,PASS,M1.2 five recorded drafts and M1.3 document
+Offline cached checkpoint,PASS WITH LIMITATIONS,M1.3 offline run requires previously fetched assets
+Lightweight imports,PASS,provider defers ML imports
+Optional dependencies,PASS,pyproject translation extra
+No import initialization,PASS,offline subprocess guards
+Missing output,PASS,audit and incomplete banner
+Truncation,PASS,generation limit and EOS checks
+Empty output,PASS,provider and service checks
+Unsupported targets,PASS,translate exit 3
+Partial documents,PASS,exit 4 and explicit missing placeholders
+Structured JSONL,PASS,exclusive draft files
+Swahili export,PASS,ordered swh.txt
+Review artifacts,PASS,review JSON and private evidence packages
+Performance,PASS WITH LIMITATIONS,archived shared process sampling only
+Profile traceability,PASS WITH LIMITATIONS,offline settings verified against archive and doubles only
+No overwrite,PASS,exclusive CLI opens and fresh run directories
+Reproduction,PASS WITH LIMITATIONS,private artifacts needed
+Offline test coverage,PASS,unittest discovery and existing regressions
+Dataset separation,PASS WITH LIMITATIONS,development only and no independent frozen benchmark
+Reviewer provenance,PASS,developer AI assistance disclosed
+Model licensing,PASS WITH LIMITATIONS,roadmap records CC BY-NC 4.0 research constraint and deployment clearance pending
+Document human assessment,PENDING,no completed returns at milestone audit
+Independent linguistic acceptance,PENDING,separate bilingual evaluation required
+Production and publication,PENDING,no editorial or deployment clearance
+Narration,NOT APPLICABLE,M9 scope
